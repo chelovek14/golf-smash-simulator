@@ -2492,5 +2492,3795 @@ setTimeout(()=>{
 },500);
 
 </script>
+    
+<style>
+
+#v2top{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    z-index:5;
+    pointer-events:none;
+}
+
+#worldLabel{
+    background:linear-gradient(135deg,#172e56ed,#284b7bea);
+    border:2px solid #ffffff70;
+    border-radius:17px;
+    padding:7px 16px;
+    font-weight:900;
+    font-size:14px;
+    box-shadow:0 4px 10px #0003;
+    white-space:nowrap;
+}
+
+#eventLabel{
+    display:none;
+    color:#fff5a1;
+    background:linear-gradient(100deg,#d2681c,#d23d74);
+    padding:5px 15px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:900;
+    animation:eventPulse 1.3s infinite alternate;
+}
+
+@keyframes eventPulse{
+    from{transform:scale(.97)}
+    to{transform:scale(1.04)}
+}
+
+#record{
+    top:85px;
+    font-size:12px;
+    padding:5px 12px;
+}
+
+#v2gems{
+    color:#80efff;
+    cursor:pointer;
+}
+
+#v2buttons{
+    position:absolute;
+    right:14px;
+    top:92px;
+    z-index:5;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.v2button{
+    min-width:66px;
+    border-radius:15px;
+    border:2px solid #ffffff88;
+    color:white;
+    padding:7px 10px;
+    background:linear-gradient(#458cf6,#2253bc);
+    box-shadow:0 4px 0 #123b88;
+    font-size:11px;
+    text-shadow:0 2px 2px #0005;
+    font-weight:900;
+}
+
+.v2button span{
+    display:block;
+    font-size:23px;
+    margin-bottom:2px;
+}
+
+#v2menu{
+    background:linear-gradient(#ffb22b,#ef7015);
+    box-shadow:0 4px 0 #a74e12;
+}
+
+#v2auto{
+    background:linear-gradient(#40d997,#148f60);
+    box-shadow:0 4px 0 #0e623e;
+}
+
+#cameraReset{
+    position:absolute;
+    bottom:145px;
+    right:47px;
+    width:54px;
+    height:45px;
+    border-radius:13px;
+    background:#163f6ccf;
+    border:2px solid #ffffff70;
+    font-size:23px;
+    z-index:5;
+}
+
+#v2modal{
+    position:absolute;
+    inset:0;
+    z-index:20;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:#06142fba;
+    backdrop-filter:blur(5px);
+}
+
+#v2panel{
+    width:min(850px,94%);
+    height:91%;
+    display:flex;
+    flex-direction:column;
+    border:3px solid #75cfff;
+    border-radius:24px;
+    background:linear-gradient(155deg,#224776,#101f3f);
+    box-shadow:0 15px 80px #0009;
+    overflow:hidden;
+    animation:panelOpen .2s ease-out;
+}
+
+@keyframes panelOpen{
+    from{
+        opacity:0;
+        transform:scale(.88);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+#v2header{
+    padding:12px 17px;
+    background:#10264a99;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+#v2title{
+    font-size:21px;
+    font-weight:1000;
+}
+
+#v2balance{
+    font-weight:900;
+    font-size:13px;
+    color:#ffed9a;
+    margin-left:auto;
+}
+
+#v2close{
+    background:#f3435f;
+    border:2px solid #ff9fae;
+    border-radius:12px;
+    font-size:20px;
+    width:37px;
+    height:37px;
+}
+
+#v2back{
+    background:#347cc9;
+    border:2px solid #8edaff;
+    border-radius:12px;
+    width:37px;
+    height:37px;
+    font-size:20px;
+}
+
+#v2content{
+    padding:14px;
+    flex:1;
+    min-height:0;
+    overflow:auto;
+    touch-action:pan-y;
+    overscroll-behavior:contain;
+}
+
+.v2grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.v2tile{
+    position:relative;
+    background:linear-gradient(145deg,#326cb0,#173b70);
+    border:2px solid #6cbafa;
+    border-radius:17px;
+    padding:12px 7px;
+    text-align:center;
+    min-height:100px;
+    box-shadow:0 5px 0 #0c2346;
+    font-size:14px;
+    font-weight:900;
+}
+
+.v2tile .emoji{
+    display:block;
+    font-size:33px;
+    margin-bottom:7px;
+    filter:drop-shadow(0 3px 4px #0004);
+}
+
+.v2tile small{
+    display:block;
+    font-size:11px;
+    margin-top:5px;
+    color:#c2eaff;
+}
+
+.v2tile.purple{
+    background:linear-gradient(145deg,#a35bea,#6730bc);
+    border-color:#c895ff;
+}
+
+.v2tile.gold{
+    background:linear-gradient(145deg,#f8b22e,#c76918);
+    border-color:#ffde78;
+}
+
+.v2tile.green{
+    background:linear-gradient(145deg,#2dc77e,#14784d);
+    border-color:#71ffa9;
+}
+
+.v2tile.red{
+    background:linear-gradient(145deg,#f36476,#b62e55);
+    border-color:#ff9cab;
+}
+
+.v2cards{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.v2card{
+    background:linear-gradient(140deg,#193b64,#0d2548);
+    border:2px solid #3e6c99;
+    padding:14px;
+    border-radius:17px;
+}
+
+.v2card.active{
+    background:linear-gradient(140deg,#15584e,#0d3938);
+    border-color:#62ffb1;
+}
+
+.v2card h3{
+    font-size:17px;
+    margin:0 0 8px;
+}
+
+.v2card p{
+    margin:7px 0;
+    font-size:13px;
+    color:#b9dff9;
+    line-height:1.45;
+}
+
+.v2action{
+    margin-top:7px;
+    background:linear-gradient(#47e18e,#15995d);
+    border:2px solid #79ffbb;
+    border-radius:12px;
+    padding:10px 13px;
+    box-shadow:0 3px 0 #0d633c;
+    font-size:14px;
+    font-weight:900;
+    width:100%;
+}
+
+.v2action.blue{
+    background:linear-gradient(#4cc2f9,#2673c4);
+    border-color:#92dcff;
+    box-shadow:0 3px 0 #134f8c;
+}
+
+.v2action.gold{
+    background:linear-gradient(#ffc538,#e17c1b);
+    border-color:#ffed90;
+    box-shadow:0 3px 0 #a14d12;
+}
+
+.v2action.red{
+    background:linear-gradient(#fb6475,#c33054);
+    border-color:#ff9ca5;
+    box-shadow:0 3px 0 #89243d;
+}
+
+.v2banner{
+    background:linear-gradient(110deg,#33579b,#6737a8);
+    padding:15px;
+    border:2px solid #a99df8;
+    border-radius:17px;
+    text-align:center;
+    margin-bottom:14px;
+    font-weight:900;
+    line-height:1.6;
+}
+
+.v2progress{
+    margin-top:9px;
+    height:13px;
+    background:#071a34;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.v2progress div{
+    height:100%;
+    background:linear-gradient(90deg,#41d990,#b5f66e);
+    border-radius:12px;
+    transition:width .3s;
+}
+
+#wheelWrap{
+    position:relative;
+    margin:10px auto 20px;
+    width:190px;
+    height:190px;
+}
+
+#wheelArrow{
+    position:absolute;
+    z-index:2;
+    top:-19px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:32px;
+    text-shadow:0 3px 3px #000;
+}
+
+#wheelDisk{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    border:7px solid #ffdf69;
+    background:conic-gradient(
+        #ff5368 0deg 45deg,
+        #387bed 45deg 90deg,
+        #5acc79 90deg 135deg,
+        #af57e1 135deg 180deg,
+        #ffac35 180deg 225deg,
+        #28c3da 225deg 270deg,
+        #e659a0 270deg 315deg,
+        #7758e8 315deg 360deg
+    );
+    position:relative;
+    box-shadow:0 0 25px #ffd55e55;
+    transition:transform 3.6s cubic-bezier(.12,.7,.12,1);
+}
+
+#wheelDisk span{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:54px;
+    text-align:center;
+    font-size:12px;
+    font-weight:900;
+    text-shadow:0 2px 2px #0008;
+}
+
+#wheelDisk::after{
+    content:"★";
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:39px;
+    height:39px;
+    background:#ffdf55;
+    border:3px solid white;
+    border-radius:50%;
+    color:#c06e11;
+    font-size:25px;
+    text-align:center;
+    line-height:39px;
+}
+
+#toast{
+    z-index:50;
+    max-width:92%;
+    white-space:normal;
+    text-align:center;
+}
+
+#v2flash{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:white;
+    opacity:0;
+}
+
+#v2challenge{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:52px;
+    padding:8px 16px;
+    background:#9c224cdd;
+    border:2px solid #ff819c;
+    border-radius:14px;
+    font-weight:900;
+    z-index:4;
+    display:none;
+    pointer-events:none;
+}
+
+@media(max-height:520px){
+
+    .v2grid{
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        gap:8px;
+    }
+
+    .v2tile{
+        min-height:80px;
+        font-size:12px;
+        padding:8px 5px;
+    }
+
+    .v2tile .emoji{
+        font-size:27px;
+    }
+
+    #v2buttons{
+        top:82px;
+        right:13px;
+        gap:6px;
+    }
+
+    .v2button{
+        padding:5px 7px;
+        min-width:55px;
+    }
+
+    .v2button span{
+        font-size:19px;
+    }
+
+    #cameraReset{
+        right:111px;
+        bottom:26px;
+        width:43px;
+        height:40px;
+    }
+
+    #v2header{
+        padding:8px 12px;
+    }
+
+    #v2title{
+        font-size:17px;
+    }
+
+    #record{
+        top:75px;
+    }
+
+    .stat{
+        font-size:15px;
+    }
+
+}
+
+</style>
+
+<script>
+(()=>{
+"use strict";
+
+// =====================================================
+// 1. НАСТРОЙКИ И ПРОГРЕСС
+// =====================================================
+
+const v = id=>document.getElementById(id);
+
+const random = (min,max)=>min+Math.random()*(max-min);
+
+const choose = array=>array[
+    Math.floor(Math.random()*array.length)
+];
+
+const V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+
+const worlds=[
+    {
+        name:"Зелёные поля",
+        icon:"🌳",
+        need:0,
+        income:1,
+        hp:1,
+        sky:0x69cfff,
+        horizon:0xd0f5ff,
+        ground:0x54c96a,
+        ocean:0x32bbeb,
+        road:0x34b568,
+        wall:0xf2f5fc,
+        light:0xfff4dd
+    },
+    {
+        name:"Пустыня",
+        icon:"🏜️",
+        need:20,
+        income:3,
+        hp:2,
+        sky:0xffbc60,
+        horizon:0xffe9b9,
+        ground:0xe9ba65,
+        ocean:0xe49652,
+        road:0xd8a74d,
+        wall:0xf1bf7b,
+        light:0xffdba0
+    },
+    {
+        name:"Ледяное королевство",
+        icon:"❄️",
+        need:35,
+        income:8,
+        hp:5,
+        sky:0x76b5f7,
+        horizon:0xe9fbff,
+        ground:0xc3edff,
+        ocean:0x499bd1,
+        road:0x88cee9,
+        wall:0x93eaff,
+        light:0xd9fbff
+    },
+    {
+        name:"Вулкан",
+        icon:"🌋",
+        need:50,
+        income:20,
+        hp:12,
+        sky:0x6b234e,
+        horizon:0xff7b3a,
+        ground:0x493848,
+        ocean:0xff491b,
+        road:0x773b43,
+        wall:0xff6439,
+        light:0xffb87a
+    },
+    {
+        name:"Небесные острова",
+        icon:"☁️",
+        need:70,
+        income:50,
+        hp:30,
+        sky:0x7ac3ff,
+        horizon:0xffebfb,
+        ground:0xe3e9ff,
+        ocean:0x9daeff,
+        road:0xbbbef5,
+        wall:0xffffff,
+        light:0xffedff
+    },
+    {
+        name:"Космос",
+        icon:"🌌",
+        need:90,
+        income:150,
+        hp:80,
+        sky:0x0b0b36,
+        horizon:0x6530a4,
+        ground:0x433773,
+        ocean:0x291b5b,
+        road:0x7252b1,
+        wall:0xb97aff,
+        light:0xb9acff
+    },
+    {
+        name:"Мир богов",
+        icon:"👑",
+        need:120,
+        income:500,
+        hp:200,
+        sky:0xf2b752,
+        horizon:0xfff2ba,
+        ground:0xffe4a4,
+        ocean:0xffb132,
+        road:0xe5b450,
+        wall:0xffdd55,
+        light:0xfff2bd
+    }
+];
+
+const extendedDefaults={
+    gems:0,
+    world:0,
+    rebirth:0,
+    petSlots:3,
+    autoTrain:false,
+    autoOwned:false,
+    skin:0,
+    skins:[0],
+    trail:0,
+    trails:[0],
+    daily:0,
+    dailyStreak:0,
+    wheel:0,
+    quality:1,
+    bestChallenge:0,
+    totalHits:0,
+    totalWalls:0,
+    totalClicks:0,
+    totalEarned:0,
+    questDate:"",
+    questClicks:0,
+    questWalls:0,
+    questShots:0,
+    questClaimed:[],
+    boostUntil:0,
+    luckyUntil:0,
+    records:[]
+};
+
+for(const [key,value] of Object.entries(extendedDefaults)){
+    if(data[key]===undefined){
+        data[key]=JSON.parse(JSON.stringify(value));
+    }
+}
+
+data.world=clamp(data.world,0,worlds.length-1);
+
+const currentWorld=()=>worlds[data.world];
+
+function rebirthMult(){
+    return Math.pow(2,data.rebirth);
+}
+
+function slotPrice(){
+    return 75*Math.pow(2,data.petSlots-3);
+}
+
+function rebirthPrice(){
+    return Math.floor(2500*Math.pow(2.2,data.rebirth));
+}
+
+function currentDay(){
+    const d=new Date();
+
+    return [
+        d.getFullYear(),
+        d.getMonth()+1,
+        d.getDate()
+    ].join("-");
+}
+
+function checkQuests(){
+    if(data.questDate!==currentDay()){
+        data.questDate=currentDay();
+        data.questClicks=0;
+        data.questWalls=0;
+        data.questShots=0;
+        data.questClaimed=[];
+        save();
+    }
+}
+
+checkQuests();
+
+// =====================================================
+// 2. ПИТОМЦЫ И ЭВОЛЮЦИЯ
+// =====================================================
+
+const originalPets=pets.slice(0,8);
+
+const tiers=[
+    {
+        name:"",
+        icon:"",
+        mult:1
+    },
+    {
+        name:"Золотой",
+        icon:"✨",
+        mult:2
+    },
+    {
+        name:"Радужный",
+        icon:"🌈",
+        mult:5
+    },
+    {
+        name:"Космический",
+        icon:"🌌",
+        mult:15
+    }
+];
+
+for(let tier=1;tier<4;tier++){
+    for(let i=0;i<8;i++){
+        const base=originalPets[i];
+
+        pets.push({
+            ...base,
+            name:tiers[tier].icon+" "+base.name,
+            chance:0,
+            mult:base.mult*tiers[tier].mult,
+            rarity:tiers[tier].name,
+            rarityColor:[
+                "#fff",
+                "#ffdc4d",
+                "#7affed",
+                "#c19aff"
+            ][tier],
+            color:[
+                base.color,
+                0xffce36,
+                0x63eaff,
+                0x9256ff
+            ][tier]
+        });
+    }
+}
+
+while(data.inventory.length<pets.length){
+    data.inventory.push(0);
+}
+
+const oldCreatePet=createPet;
+
+createPet=function(id,parent=scene){
+    const baseId=id%8;
+    const tier=Math.floor(id/8);
+
+    const p=oldCreatePet(baseId,parent);
+
+    p.userData.tier=tier;
+    p.userData.petId=id;
+
+    if(tier>0){
+        p.traverse(obj=>{
+            if(!obj.isMesh) return;
+
+            const c=obj.material.color.getHex();
+
+            if(c===originalPets[baseId].color){
+                obj.material=new THREE.MeshStandardMaterial({
+                    color:pets[id].color,
+                    emissive:pets[id].color,
+                    emissiveIntensity:.2,
+                    roughness:.3,
+                    metalness:.25
+                });
+
+                obj.userData.magicSkin=true;
+            }
+        });
+
+        const halo=ring(
+            p,0,.57,0,.35,
+            tier===1?0xffdd42:
+            tier===2?0x73ffff:0xca84ff
+        );
+
+        halo.rotation.x=PI/2;
+        p.userData.halo=halo;
+    }
+
+    return p;
+};
+
+const oldAnimatePet=animatePet;
+
+animatePet=function(p,t){
+    oldAnimatePet(p,t);
+
+    const tier=p.userData.tier||0;
+
+    if(p.userData.halo){
+        p.userData.halo.position.y=.56+Math.sin(t*4)*.045;
+    }
+
+    if(tier===2){
+        p.traverse(obj=>{
+            if(obj.userData.magicSkin){
+                obj.material.color.setHSL(
+                    (t*.25)%1,.9,.6
+                );
+
+                obj.material.emissive.copy(obj.material.color);
+            }
+        });
+    }
+};
+
+function freePetResources(p){
+    if(!p) return;
+
+    p.traverse(obj=>{
+        if(obj.userData.magicSkin){
+            obj.material.dispose();
+        }
+    });
+
+    if(p.userData.halo){
+        p.userData.halo.geometry.dispose();
+    }
+}
+
+const originalRefreshFollowers=refreshFollowers;
+
+refreshFollowers=function(){
+    followers.forEach(freePetResources);
+    originalRefreshFollowers();
+};
+
+refreshFollowers();
+
+const originalCollect=v("collect").onclick;
+
+v("collect").onclick=()=>{
+    freePetResources(rewardPet);
+    originalCollect();
+};
+
+// =====================================================
+// 3. ДОПОЛНИТЕЛЬНЫЙ ИНТЕРФЕЙС
+// =====================================================
+
+game.insertAdjacentHTML("beforeend",`
+
+<div id="v2top">
+    <div id="worldLabel"></div>
+    <div id="eventLabel"></div>
+</div>
+
+<div id="v2buttons">
+    <button id="v2menu" class="v2button">
+        <span>☰</span>МЕНЮ
+    </button>
+
+    <button id="v2auto" class="v2button">
+        <span>🤖</span>АВТО
+    </button>
+</div>
+
+<button id="cameraReset">🎥</button>
+
+<div id="v2modal">
+    <div id="v2panel">
+        <div id="v2header">
+            <button id="v2back">←</button>
+            <div id="v2title">Меню</div>
+            <div id="v2balance"></div>
+            <button id="v2close">✕</button>
+        </div>
+        <div id="v2content"></div>
+    </div>
+</div>
+
+<div id="v2flash"></div>
+<div id="v2challenge"></div>
+
+`);
+
+v("stats").insertAdjacentHTML(
+    "beforeend",
+    '<div class="stat" id="v2gems">💎 0</div>'
+);
+
+let page=null;
+let wheelBusy=false;
+
+const oldHUD=updateHUD;
+
+updateHUD=function(){
+    oldHUD();
+
+    if(!v("v2gems")) return;
+
+    v("v2gems").textContent=
+        "💎 "+format(data.gems)+"  •  ♻️ "+data.rebirth;
+
+    v("worldLabel").textContent=
+        currentWorld().icon+" "+currentWorld().name+
+        "  ×"+currentWorld().income;
+
+    v("v2balance").textContent=
+        "🪙 "+format(data.money)+"   💎 "+format(data.gems);
+
+    v("v2auto").innerHTML=
+        "<span>🤖</span>"+
+        (data.autoTrain?"ВКЛ":"АВТО");
+
+    v("v2auto").style.filter=
+        data.autoTrain?"brightness(1.3)":"none";
+
+    v("bonus").textContent=
+        "⚡ ×"+format(
+            clubs[data.club].mult*
+            petMultiplier()*
+            rebirthMult()
+        )+
+        " • 🪙 ×"+format(
+            balls[data.ball].mult*
+            currentWorld().income
+        );
+};
+
+function sync(){
+    updateHUD();
+    save();
+}
+
+const originalControls=visibleControls;
+
+visibleControls=function(show){
+    originalControls(show);
+
+    v("v2buttons").style.display=show?"flex":"none";
+    v("cameraReset").style.display=show?"":"none";
+    v("v2top").style.display=show?"flex":"none";
+};
+
+function flash(color="#ffffff"){
+    const el=v("v2flash");
+
+    el.style.transition="none";
+    el.style.background=color;
+    el.style.opacity=.32;
+
+    requestAnimationFrame(()=>{
+        el.style.transition="opacity .42s";
+        el.style.opacity=0;
+    });
+}
+
+// =====================================================
+// 4. ГРАФИКА И НЕБО
+// =====================================================
+
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.13;
+
+const skyGeometry=new THREE.SphereGeometry(115,36,20);
+
+const skyMaterial=new THREE.ShaderMaterial({
+    side:THREE.BackSide,
+    depthWrite:false,
+    uniforms:{
+        topColor:{
+            value:new THREE.Color(0x69cfff)
+        },
+        bottomColor:{
+            value:new THREE.Color(0xd0f5ff)
+        }
+    },
+    vertexShader:`
+        varying vec3 vDirection;
+
+        void main(){
+            vDirection=position;
+
+            gl_Position=projectionMatrix*
+                modelViewMatrix*
+                vec4(position,1.0);
+        }
+    `,
+    fragmentShader:`
+        uniform vec3 topColor;
+        uniform vec3 bottomColor;
+
+        varying vec3 vDirection;
+
+        void main(){
+            vec3 dir=normalize(vDirection);
+
+            float h=clamp(dir.y*.85+.10,0.0,1.0);
+
+            vec3 color=mix(
+                bottomColor,
+                topColor,
+                pow(h,.65)
+            );
+
+            vec3 sunDir=normalize(vec3(.45,.55,-.75));
+
+            float glow=max(dot(dir,sunDir),0.0);
+
+            color+=vec3(1.0,.82,.42)*pow(glow,45.0)*.4;
+            color+=vec3(1.0,.95,.70)*pow(glow,450.0)*1.5;
+
+            gl_FragColor=vec4(color,1.0);
+
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+        }
+    `
+});
+
+const sky=new THREE.Mesh(skyGeometry,skyMaterial);
+sky.frustumCulled=false;
+sky.renderOrder=-100;
+scene.add(sky);
+
+const rimLight=new THREE.DirectionalLight(0x94dbff,1.2);
+rimLight.position.set(-8,7,-9);
+scene.add(rimLight);
+
+const sunTarget=new THREE.Object3D();
+
+scene.add(sunTarget);
+sun.target=sunTarget;
+
+sun.castShadow=true;
+
+sun.shadow.camera.left=-13;
+sun.shadow.camera.right=13;
+sun.shadow.camera.top=13;
+sun.shadow.camera.bottom=-13;
+sun.shadow.camera.near=.5;
+sun.shadow.camera.far=55;
+sun.shadow.bias=-.0007;
+sun.shadow.normalBias=.025;
+
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+function shadowSetup(){
+    player.traverse(obj=>{
+        if(obj.isMesh && obj.material?.isMeshStandardMaterial){
+            obj.castShadow=true;
+            obj.receiveShadow=true;
+        }
+    });
+
+    lobby.traverse(obj=>{
+        if(!obj.isMesh) return;
+
+        obj.receiveShadow=true;
+
+        if(obj.position.y>.5){
+            obj.castShadow=true;
+        }
+    });
+}
+
+shadowSetup();
+
+function applyQuality(){
+    const q=data.quality;
+
+    renderer.setPixelRatio(
+        Math.min(
+            devicePixelRatio,
+            q===0?1:q===1?1.45:2
+        )
+    );
+
+    renderer.shadowMap.enabled=q>0;
+
+    sun.shadow.mapSize.set(
+        q===2?2048:1024,
+        q===2?2048:1024
+    );
+
+    if(sun.shadow.map){
+        sun.shadow.map.dispose();
+        sun.shadow.map=null;
+    }
+
+    renderer.shadowMap.needsUpdate=true;
+    resize();
+}
+
+applyQuality();
+
+// =====================================================
+// 5. УКРАШЕНИЕ МИРА
+// =====================================================
+
+const detailGroup=group();
+
+function addBush(x,z,s){
+    const g=group(detailGroup);
+
+    sphere(g,-.25,.24,0,.43,0x279855);
+    sphere(g,.22,.3,0,.47,0x34b961);
+    sphere(g,0,.5,0,.4,0x59db79);
+
+    g.position.set(x,0,z);
+    g.scale.setScalar(s);
+}
+
+for(let side of [-1,1]){
+    for(let i=0;i<6;i++){
+        addBush(
+            side*random(8.3,10.8),
+            random(-3,9),
+            random(.55,1.15)
+        );
+    }
+}
+
+// Трава с использованием InstancedMesh.
+const grassCount=400;
+
+const grassGeo=new THREE.ConeGeometry(.045,.3,4);
+
+const grassMat=new THREE.MeshStandardMaterial({
+    color:0x3ba94f,
+    roughness:1
+});
+
+const grass=new THREE.InstancedMesh(
+    grassGeo,grassMat,grassCount
+);
+
+const tempObj=new THREE.Object3D();
+
+for(let i=0;i<grassCount;i++){
+    const side=Math.random()>.5?1:-1;
+
+    let x=side*random(3,11.2);
+    let z=random(-4.3,10.7);
+
+    if(Math.abs(z-2)<1.6){
+        x=side*random(8.7,11.2);
+    }
+
+    tempObj.position.set(x,.12,z);
+    tempObj.rotation.set(
+        random(-.2,.2),
+        random(0,PI),
+        random(-.35,.35)
+    );
+
+    tempObj.scale.setScalar(random(.55,1.4));
+    tempObj.updateMatrix();
+
+    grass.setMatrixAt(i,tempObj.matrix);
+}
+
+scene.add(grass);
+
+// Звёзды для космического мира.
+const starPositions=[];
+
+for(let i=0;i<850;i++){
+    const dir=V3(
+        random(-1,1),
+        random(-.1,1),
+        random(-1,1)
+    ).normalize().multiplyScalar(random(45,85));
+
+    starPositions.push(dir.x,dir.y,dir.z);
+}
+
+const starsGeometry=new THREE.BufferGeometry();
+
+starsGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(starPositions,3)
+);
+
+const stars=new THREE.Points(
+    starsGeometry,
+    new THREE.PointsMaterial({
+        color:0xffffff,
+        size:.23,
+        transparent:true,
+        opacity:.85,
+        fog:false
+    })
+);
+
+scene.add(stars);
+
+// Анимированные блики воды.
+const waterLines=[];
+
+for(let i=0;i<45;i++){
+    const b=box(
+        scene,
+        random(-40,40),
+        -2.91,
+        random(-45,20),
+        random(.35,2.7),
+        .025,
+        .11,
+        0xa3ecff
+    );
+
+    b.userData.phase=random(0,PI*2);
+    b.userData.initialX=b.position.x;
+
+    waterLines.push(b);
+}
+
+// =====================================================
+// 6. СКИНЫ ПЕРСОНАЖА
+// =====================================================
+
+const skins=[
+    {
+        name:"Спортсмен",
+        icon:"🧢",
+        price:0,
+        shirt:0x2879ed,
+        hat:0xff4f43,
+        pants:0x283756
+    },
+    {
+        name:"Изумруд",
+        icon:"💚",
+        price:15,
+        shirt:0x28cd76,
+        hat:0x12794b,
+        pants:0x183f36
+    },
+    {
+        name:"Огненный",
+        icon:"🔥",
+        price:30,
+        shirt:0xf44624,
+        hat:0xffb82c,
+        pants:0x3a2227
+    },
+    {
+        name:"Ниндзя",
+        icon:"🥷",
+        price:60,
+        shirt:0x22253c,
+        hat:0x101827,
+        pants:0x171726
+    },
+    {
+        name:"Киберспорт",
+        icon:"⚡",
+        price:100,
+        shirt:0x4be3ed,
+        hat:0x7548f7,
+        pants:0x231e45
+    },
+    {
+        name:"Король",
+        icon:"👑",
+        price:250,
+        shirt:0xffc52b,
+        hat:0xffe369,
+        pants:0x633aa8
+    }
+];
+
+const outfitParts=[];
+
+body.traverse(obj=>{
+    if(!obj.isMesh || !obj.material?.color) return;
+
+    const c=obj.material.color.getHex();
+
+    if(c===0x2879ed || c===0x3597ff){
+        outfitParts.push([obj,"shirt"]);
+    }
+
+    if(c===0xff4f43){
+        outfitParts.push([obj,"hat"]);
+    }
+
+    if(c===0x283756){
+        outfitParts.push([obj,"pants"]);
+    }
+});
+
+// Дополнительные элементы одежды.
+box(body,0,-.23,0,.8,.105,.46,0x1a2a44);
+box(body,0,-.225,-.24,.18,.105,.04,0xffd54c);
+
+for(let s of [-1,1]){
+    box(body,s*.31,.18,-.218,.048,.63,.025,0xffffff);
+}
+
+const backpack=group(body);
+
+box(backpack,0,.17,.3,.56,.68,.23,0x203b66);
+box(backpack,0,.07,.43,.43,.29,.1,0x3864a0);
+box(backpack,0,.08,.49,.18,.05,.015,0xf8e97a);
+
+const crown=group(body);
+
+box(crown,0,1.53,0,.68,.14,.62,0xffd642);
+
+for(let x of [-.25,0,.25]){
+    cylinder(crown,x,1.7,0,0,.095,.28,0xffed87,6);
+}
+
+function applySkin(){
+    const selected=skins[data.skin]||skins[0];
+
+    for(const [obj,type] of outfitParts){
+        obj.material=material(selected[type]);
+    }
+
+    crown.visible=data.skin===5;
+}
+
+applySkin();
+
+// =====================================================
+// 7. ПОРТАЛЫ И ДОПОЛНИТЕЛЬНЫЕ МАГАЗИНЫ
+// =====================================================
+
+const portals=[];
+
+function createPortal(x,z,name,color,route){
+    const g=group(lobby);
+
+    g.position.set(x,0,z);
+
+    cylinder(g,0,.085,0,1.4,1.52,.17,color,32);
+    cylinder(g,0,.2,0,1.28,1.28,.1,0xffffff,32);
+
+    const hoop=ring(g,0,1.68,0,1.15,color);
+    hoop.rotation.x=0;
+
+    const inner=ring(g,0,1.68,0,.96,0xffffff);
+    inner.rotation.x=0;
+
+    label(g,name,0,3.48,0,3.7,"#593cb3");
+
+    portals.push({
+        g,hoop,inner,x,z,route,color
+    });
+}
+
+createPortal(-6,7,"МИРЫ",0x9958ff,"worlds");
+createPortal(6,7,"ЯЙЦА",0xffbc39,"eggs");
+
+const eggDisplay=group(lobby);
+eggDisplay.position.set(6,1.55,7);
+
+const eggShape=sphere(eggDisplay,0,0,0,.56,0xffed98);
+eggShape.scale.y=.74;
+
+for(let i=0;i<5;i++){
+    const a=i/5*PI*2;
+
+    sphere(
+        eggDisplay,
+        Math.cos(a)*.49,
+        Math.sin(a*2)*.18,
+        Math.sin(a)*.49,
+        .12,
+        0xff8833
+    );
+}
+
+// =====================================================
+// 8. МИРЫ И ДИНАМИЧЕСКАЯ СЛОЖНОСТЬ
+// =====================================================
+
+const lobbyGround=lobby.children.find(obj=>
+    obj.isMesh &&
+    obj.material?.color?.getHex()===0x54c96a
+);
+
+const trackTiles=[];
+
+track.traverse(obj=>{
+    if(!obj.isMesh) return;
+
+    const c=obj.material?.color?.getHex();
+
+    if([0x35b66a,0x2ca85f,0x31aa63].includes(c)){
+        trackTiles.push([obj,c]);
+    }
+});
+
+const originalWallColors=wallColors.slice();
+
+const baseWallHP=wallHP;
+
+wallHP=function(index){
+    return Math.ceil(
+        baseWallHP(index)*
+        currentWorld().hp
+    );
+};
+
+function applyWorld(){
+    const w=currentWorld();
+
+    skyMaterial.uniforms.topColor.value.setHex(w.sky);
+    skyMaterial.uniforms.bottomColor.value.setHex(w.horizon);
+
+    scene.background=new THREE.Color(w.sky);
+
+    scene.fog=new THREE.Fog(
+        w.horizon,
+        data.world===5?40:35,
+        105
+    );
+
+    if(lobbyGround){
+        lobbyGround.material=material(w.ground);
+    }
+
+    ocean.material=material(w.ocean);
+
+    sun.color.setHex(w.light);
+
+    sun.intensity=data.world===5?1.4:2.05;
+    hemi.intensity=data.world===5?1.55:2.15;
+
+    stars.visible=data.world===5;
+    grass.visible=data.world===0;
+    detailGroup.visible=data.world===0;
+
+    clouds.forEach(c=>{
+        c.visible=data.world!==5 && data.world!==3;
+    });
+
+    waterLines.forEach(b=>{
+        b.visible=data.world!==5;
+
+        b.material=material(
+            data.world===3?0xffb242:
+            data.world===6?0xffe29a:
+            0xb3ebff
+        );
+    });
+
+    for(const [obj,c] of trackTiles){
+        const col=new THREE.Color(w.road);
+
+        if(c===0x2ca85f) col.multiplyScalar(.8);
+
+        obj.material=material(col.getHex());
+    }
+
+    for(let i=0;i<wallColors.length;i++){
+        if(data.world===0){
+            wallColors[i]=originalWallColors[i];
+        }else{
+            const col=new THREE.Color(w.wall);
+
+            col.lerp(
+                new THREE.Color(originalWallColors[i]),
+                .12+i*.045
+            );
+
+            wallColors[i]=col.getHex();
+        }
+    }
+
+    resetTrack();
+    updateHUD();
+}
+
+applyWorld();
+
+// =====================================================
+// 9. СВОБОДНАЯ КАМЕРА
+// =====================================================
+
+let yaw=0;
+let pitch=.58;
+let distance=11;
+
+let desiredYaw=0;
+let desiredPitch=.58;
+let desiredDistance=11;
+
+const touches=new Map();
+
+let pinchDistance=0;
+let pinchZoom=11;
+
+const canvas=renderer.domElement;
+
+canvas.removeEventListener("pointerdown",train);
+v("train").removeEventListener("pointerdown",train);
+
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+
+function resetCamera(){
+    desiredYaw=0;
+    desiredPitch=.58;
+    desiredDistance=11;
+
+    beep(480,.08);
+}
+
+v("cameraReset").onclick=resetCamera;
+
+window.addEventListener("keydown",e=>{
+    if(e.code==="KeyC"){
+        resetCamera();
+    }
+});
+
+canvas.addEventListener("pointerdown",e=>{
+    if(state!=="lobby" || menu || page) return;
+
+    const p=pointerXY(e);
+
+    canvas.setPointerCapture(e.pointerId);
+
+    touches.set(e.pointerId,{
+        x:p.x,
+        y:p.y,
+        startX:p.x,
+        startY:p.y,
+        start:performance.now(),
+        moved:false
+    });
+
+    if(touches.size===2){
+        const [a,b]=Array.from(touches.values());
+
+        a.moved=true;
+        b.moved=true;
+
+        pinchDistance=Math.hypot(a.x-b.x,a.y-b.y);
+        pinchZoom=desiredDistance;
+    }
+});
+
+canvas.addEventListener("pointermove",e=>{
+    const touch=touches.get(e.pointerId);
+
+    if(!touch) return;
+
+    const p=pointerXY(e);
+
+    const dx=p.x-touch.x;
+    const dy=p.y-touch.y;
+
+    touch.x=p.x;
+    touch.y=p.y;
+
+    const move=Math.hypot(
+        p.x-touch.startX,
+        p.y-touch.startY
+    );
+
+    if(move>7){
+        touch.moved=true;
+    }
+
+    if(touches.size===2){
+        const [a,b]=Array.from(touches.values());
+
+        const d=Math.hypot(a.x-b.x,a.y-b.y);
+
+        if(d>10 && pinchDistance>10){
+            desiredDistance=clamp(
+                pinchZoom*pinchDistance/d,
+                3.6,
+                17
+            );
+        }
+
+        return;
+    }
+
+    if(touch.moved){
+        desiredYaw-=dx*.007;
+        desiredPitch=clamp(
+            desiredPitch+dy*.005,
+            .12,
+            1.28
+        );
+    }
+});
+
+canvas.addEventListener("pointerup",e=>{
+    const t=touches.get(e.pointerId);
+
+    if(t && !t.moved &&
+       performance.now()-t.start<450 &&
+       touches.size===1){
+        train(e);
+    }
+
+    touches.delete(e.pointerId);
+});
+
+for(const name of ["pointercancel","lostpointercapture"]){
+    canvas.addEventListener(name,e=>{
+        touches.delete(e.pointerId);
+    });
+}
+
+canvas.addEventListener("wheel",e=>{
+    if(state!=="lobby" || menu || page) return;
+
+    e.preventDefault();
+
+    desiredDistance=clamp(
+        desiredDistance+e.deltaY*.012,
+        3.6,
+        17
+    );
+},{passive:false});
+
+window.addEventListener("blur",()=>{
+    touches.clear();
+});
+
+const oldCamera=updateCamera;
+
+updateCamera=function(dt){
+    if(state!=="lobby"){
+        oldCamera(dt);
+
+        const nextFov=state==="flight"?
+            clamp(55+speed*.27,55,67):
+            state==="reward"?43:52;
+
+        camera.fov+=
+            (nextFov-camera.fov)*
+            (1-Math.exp(-5*dt));
+
+        camera.updateProjectionMatrix();
+
+        if(state==="swing"){
+            camera.position.x+=
+                Math.sin(stateTime*PI*.8)*.7;
+        }
+    }else{
+        const f=1-Math.exp(-14*dt);
+
+        yaw+=(desiredYaw-yaw)*f;
+        pitch+=(desiredPitch-pitch)*f;
+        distance+=(desiredDistance-distance)*f;
+
+        const target=V3(
+            player.position.x,
+            1.32,
+            player.position.z
+        );
+
+        const h=Math.cos(pitch)*distance;
+
+        const pos=V3(
+            target.x+Math.sin(yaw)*h,
+            target.y+Math.sin(pitch)*distance,
+            target.z+Math.cos(yaw)*h
+        );
+
+        if(snapCamera){
+            camera.position.copy(pos);
+            cameraTarget.copy(target);
+            snapCamera=false;
+        }else{
+            camera.position.lerp(
+                pos,1-Math.exp(-15*dt)
+            );
+
+            cameraTarget.lerp(
+                target,1-Math.exp(-15*dt)
+            );
+        }
+
+        camera.lookAt(cameraTarget);
+
+        const targetFov=moving?57:52;
+
+        camera.fov+=
+            (targetFov-camera.fov)*
+            (1-Math.exp(-5*dt));
+
+        camera.updateProjectionMatrix();
+
+        ocean.position.z=camera.position.z-25;
+    }
+
+    sky.position.copy(camera.position);
+    stars.position.copy(camera.position);
+
+    sunTarget.position.set(
+        player.position.x,0,player.position.z
+    );
+
+    sun.position.set(
+        player.position.x+9,
+        18,
+        player.position.z+10
+    );
+
+    updateExtendedFrame(dt);
+};
+
+// =====================================================
+// 10. ПЕРЕДВИЖЕНИЕ ОТНОСИТЕЛЬНО КАМЕРЫ
+// =====================================================
+
+const oldLobby=updateLobby;
+
+let portalBlock=null;
+
+updateLobby=function(dt){
+    if(page || menu){
+        moving=false;
+        return;
+    }
+
+    let x=joyX;
+    let z=joyY;
+
+    if(keys.KeyW || keys.ArrowUp) z--;
+    if(keys.KeyS || keys.ArrowDown) z++;
+    if(keys.KeyA || keys.ArrowLeft) x--;
+    if(keys.KeyD || keys.ArrowRight) x++;
+
+    const originalX=joyX;
+    const originalY=joyY;
+
+    const tracked=[
+        "KeyW","KeyA","KeyS","KeyD",
+        "ArrowUp","ArrowDown","ArrowLeft","ArrowRight"
+    ];
+
+    const previous={};
+
+    for(const k of tracked){
+        previous[k]=keys[k];
+        keys[k]=false;
+    }
+
+    joyX=x*Math.cos(yaw)+z*Math.sin(yaw);
+    joyY=-x*Math.sin(yaw)+z*Math.cos(yaw);
+
+    oldLobby(dt);
+
+    joyX=originalX;
+    joyY=originalY;
+
+    for(const k of tracked){
+        keys[k]=previous[k];
+    }
+
+    if(state!=="lobby" || menu) return;
+
+    let near=null;
+
+    for(const portal of portals){
+        const d=Math.hypot(
+            player.position.x-portal.x,
+            player.position.z-portal.z
+        );
+
+        if(d<1.5){
+            near=portal.route;
+        }
+    }
+
+    if(!near) portalBlock=null;
+
+    if(near && near!==portalBlock){
+        portalBlock=near;
+        showPage(near);
+    }
+
+    if(moving){
+        body.rotation.z=Math.sin(walkTime)*.045;
+        body.rotation.x=-.08;
+
+        backpack.rotation.x=
+            Math.sin(walkTime)*.07;
+    }else{
+        body.rotation.z=Math.sin(time*2.2)*.018;
+        backpack.rotation.x=0;
+    }
+};
+
+// =====================================================
+// 11. СИЛА И ТРЕНИРОВКИ
+// =====================================================
+
+let activeEvent=null;
+let eventEnd=0;
+let nextEvent=Date.now()+90000;
+
+function strengthEventMult(){
+    return activeEvent==="power"?2:1;
+}
+
+function incomeEventMult(){
+    return activeEvent==="coins"?2:1;
+}
+
+function clickPower(){
+    return (
+        1+data.rebirth
+    )*
+    strengthEventMult()*
+    (Date.now()<data.boostUntil?2:1);
+}
+
+totalPower=function(){
+    return data.strength*
+        clubs[data.club].mult*
+        petMultiplier()*
+        rebirthMult();
+};
+
+train=function(e,automatic=false){
+    if(state!=="lobby" || menu || page) return;
+    if(moving && !automatic) return;
+
+    const add=clickPower();
+
+    data.strength+=add;
+    data.totalClicks++;
+    data.questClicks++;
+
+    trainAnim=.28;
+
+    const p=e?
+        pointerXY(e):
+        {
+            x:W*.5+random(-45,45),
+            y:H*.52
+        };
+
+    const result=
+        add*
+        clubs[data.club].mult*
+        petMultiplier()*
+        rebirthMult();
+
+    floatText(
+        "+"+format(result)+" 💪",
+        clamp(p.x,60,W-60),
+        clamp(p.y,75,H-25),
+        automatic?"#94edff":"#c5ff72"
+    );
+
+    if(!automatic){
+        beep(random(330,460),.07,"sine",.04);
+    }
+
+    if(data.quality>0 && !moving){
+        for(let i=0;i<3;i++){
+            particle(
+                player.position.x+random(-.45,.45),
+                random(.7,1.8),
+                player.position.z+random(-.4,.4),
+                0x8dff8b,
+                .07,
+                V3(0,1.9,0),
+                .45
+            );
+        }
+    }
+
+    updateHUD();
+};
+
+v("train").addEventListener("pointerdown",e=>train(e));
+
+v("v2auto").onclick=()=>{
+    if(!data.autoOwned){
+        showPage("upgrades");
+        return;
+    }
+
+    data.autoTrain=!data.autoTrain;
+
+    toast(data.autoTrain?
+        "🤖 Автотренировка включена":
+        "Автотренировка выключена"
+    );
+
+    sync();
+};
+
+let autoTimer=0;
+
+// =====================================================
+// 12. СЛЕДЫ МЯЧА
+// =====================================================
+
+const trails=[
+    {
+        name:"Обычный",
+        icon:"⚪",
+        price:0,
+        color:0xffffff
+    },
+    {
+        name:"Огонь",
+        icon:"🔥",
+        price:15,
+        color:0xff6025
+    },
+    {
+        name:"Ледяной",
+        icon:"❄️",
+        price:25,
+        color:0x62eaff
+    },
+    {
+        name:"Магия",
+        icon:"🔮",
+        price:40,
+        color:0xd554ff
+    },
+    {
+        name:"Солнечный",
+        icon:"☀️",
+        price:60,
+        color:0xffcf36
+    },
+    {
+        name:"Радуга",
+        icon:"🌈",
+        price:125,
+        color:0xffffff
+    },
+    {
+        name:"Галактика",
+        icon:"🌌",
+        price:200,
+        color:0x8b67ff
+    }
+];
+
+const lightBall=new THREE.PointLight(
+    0xffffff,0,5
+);
+
+scene.add(lightBall);
+
+let extraTrail=0;
+
+// =====================================================
+// 13. АНИМАЦИИ УДАРА
+// =====================================================
+
+const waves=[];
+
+function shockwave(x,y,z,color,maxRadius=4){
+    const geometry=new THREE.RingGeometry(.81,1,48);
+
+    const mat=new THREE.MeshBasicMaterial({
+        color,
+        transparent:true,
+        opacity:.85,
+        side:THREE.DoubleSide,
+        depthWrite:false,
+        blending:THREE.AdditiveBlending
+    });
+
+    const mesh=new THREE.Mesh(geometry,mat);
+
+    mesh.rotation.x=-PI/2;
+    mesh.position.set(x,y,z);
+    mesh.scale.setScalar(.1);
+
+    scene.add(mesh);
+
+    waves.push({
+        mesh,
+        age:0,
+        duration:.62,
+        maxRadius
+    });
+}
+
+function updateWaves(dt){
+    for(let i=waves.length-1;i>=0;i--){
+        const w=waves[i];
+
+        w.age+=dt;
+
+        const f=w.age/w.duration;
+
+        w.mesh.scale.setScalar(
+            .1+f*w.maxRadius
+        );
+
+        w.mesh.material.opacity=Math.max(0,.85-f);
+
+        if(f>=1){
+            scene.remove(w.mesh);
+
+            w.mesh.geometry.dispose();
+            w.mesh.material.dispose();
+
+            waves.splice(i,1);
+        }
+    }
+}
+
+const originalSwing=updateSwing;
+const originalLaunch=launchBall;
+
+let chargeWave=false;
+
+updateSwing=function(){
+    originalSwing();
+
+    if(state!=="swing") return;
+
+    if(stateTime>.25 && !chargeWave){
+        chargeWave=true;
+
+        shockwave(
+            player.position.x,
+            .18,
+            player.position.z,
+            0x7aeaff,
+            2.7
+        );
+    }
+
+    if(stateTime<1.05 && data.quality>0){
+        const a=time*12;
+
+        particle(
+            player.position.x+Math.cos(a)*.7,
+            body.position.y,
+            player.position.z+Math.sin(a)*.7,
+            0xffd742,
+            .105,
+            V3(0,1.5,0),
+            .34
+        );
+    }
+};
+
+launchBall=function(){
+    originalLaunch();
+
+    chargeWave=false;
+
+    flash("#fff4bd");
+
+    shockwave(0,.17,teeZ,0xffdc47,5);
+    shockwave(0,.21,teeZ,0x8feaff,3.7);
+
+    data.totalHits++;
+    data.questShots++;
+
+    sync();
+};
+
+const oldBreakWall=breakWall;
+
+breakWall=function(index){
+    oldBreakWall(index);
+
+    data.totalWalls++;
+    data.questWalls++;
+
+    if(challenge.active){
+        challenge.score++;
+    }
+
+    const baseReward=Math.floor(
+        (15+index*8)*balls[data.ball].mult
+    );
+
+    const fullReward=Math.floor(
+        baseReward*
+        currentWorld().income*
+        incomeEventMult()
+    );
+
+    const bonus=fullReward-baseReward;
+
+    data.money+=bonus;
+    shotCoins+=bonus;
+    data.totalEarned+=fullReward;
+
+    if(data.quality>0){
+        shockwave(
+            0,.15,wallZ(index),
+            wallColors[index%8],
+            3.8
+        );
+    }
+
+    if((index+1)%5===0){
+        burst(
+            0,1.4,wallZ(index),
+            0xffcb42,
+            18,5
+        );
+
+        floatText(
+            "💥 "+(index+1)+" СТЕН!",
+            W*.5,H*.36,
+            "#ffdd55"
+        );
+    }
+
+    if((index+1)%10===0){
+        data.gems++;
+
+        floatText(
+            "+1 💎",
+            W*.57,H*.44,
+            "#71edff"
+        );
+    }
+};
+
+const originalFlight=updateFlight;
+
+updateFlight=function(dt){
+    originalFlight(dt);
+
+    if(state!=="flight") return;
+
+    const trail=trails[data.trail]||trails[0];
+
+    const color=data.trail===5?
+        new THREE.Color().setHSL(
+            (time*.7)%1,.95,.55
+        ).getHex():
+        trail.color;
+
+    lightBall.position.copy(ball.position);
+    lightBall.color.setHex(color);
+
+    lightBall.intensity=data.quality===2?3.5:0;
+
+    extraTrail+=dt;
+
+    if(extraTrail>.025 && data.trail!==0){
+        extraTrail=0;
+
+        for(let i=0;i<(data.quality===2?3:1);i++){
+            particle(
+                ball.position.x+random(-.1,.1),
+                ball.position.y+random(-.1,.1),
+                ball.position.z+.2,
+                color,
+                random(.09,.19),
+                V3(
+                    random(-.65,.65),
+                    random(-.2,.8),
+                    random(.5,2)
+                ),
+                .32
+            );
+        }
+    }
+};
+
+// =====================================================
+// 14. РЕДКОСТЬ ПИТОМЦЕВ
+// =====================================================
+
+function choosePet(luck=1){
+    const weights=originalPets.map((p,i)=>{
+        return p.chance*
+            Math.pow(luck,i/7);
+    });
+
+    let r=Math.random()*
+        weights.reduce((a,b)=>a+b,0);
+
+    for(let i=0;i<weights.length;i++){
+        r-=weights[i];
+
+        if(r<=0) return i;
+    }
+
+    return 7;
+}
+
+rollPet=function(){
+    let luck=1;
+
+    if(activeEvent==="luck"){
+        luck*=2.5;
+    }
+
+    if(Date.now()<data.luckyUntil){
+        luck*=2;
+    }
+
+    luck*=1+data.world*.22;
+
+    return choosePet(luck);
+};
+
+const originalSpawnReward=spawnReward;
+
+spawnReward=function(){
+    originalSpawnReward();
+
+    lightBall.intensity=0;
+
+    const rewardGems=
+        rewardId>=7?25:
+        rewardId>=6?10:
+        rewardId>=5?5:
+        rewardId>=3?2:1;
+
+    data.gems+=rewardGems;
+
+    v("rewardInfo").innerHTML+=
+        "<br>💎 +"+rewardGems;
+
+    const entry={
+        score:broken,
+        coins:shotCoins,
+        world:data.world,
+        date:new Date().toLocaleDateString("ru-RU")
+    };
+
+    data.records.push(entry);
+
+    data.records.sort((a,b)=>b.score-a.score);
+    data.records=data.records.slice(0,15);
+
+    shockwave(
+        0,.12,hole.position.z,
+        pets[rewardId].color,
+        4.7
+    );
+
+    if(rewardId>=5){
+        flash("#ffde64");
+    }
+
+    sync();
+};
+
+// =====================================================
+// 15. РАСШИРЕННЫЙ ИНВЕНТАРЬ
+// =====================================================
+
+renderPets=function(){
+    v("title").textContent="🐾 Питомцы";
+
+    const count=data.inventory.reduce((a,b)=>a+b,0);
+
+    v("subtitle").textContent=
+        "Всего: "+count+
+        " • Надето: "+data.equipped.length+
+        "/"+data.petSlots+
+        " • 💪 ×"+format(petMultiplier());
+
+    v("extra").append(
+        makeButton("⭐ Надеть лучших",()=>{
+            const all=[];
+
+            data.inventory.forEach((count,id)=>{
+                for(
+                    let i=0;
+                    i<Math.min(data.petSlots,count);
+                    i++
+                ){
+                    all.push(id);
+                }
+            });
+
+            all.sort((a,b)=>pets[b].mult-pets[a].mult);
+
+            data.equipped=all.slice(0,data.petSlots);
+
+            changePets();
+        }),
+
+        makeButton("Снять всех",()=>{
+            data.equipped=[];
+            changePets();
+        },"buy red"),
+
+        makeButton("🧬 Эволюция",()=>{
+            closeMenu();
+            showPage("merge");
+        },"buy blue")
+    );
+
+    if(!count){
+        v("list").innerHTML=`
+            <div class="v2banner" style="grid-column:1/-1">
+                🥚 Пока нет питомцев!<br>
+                Выполни удар или купи яйцо.
+            </div>
+        `;
+
+        return;
+    }
+
+    const ids=pets.map((p,i)=>i)
+        .filter(id=>data.inventory[id]>0)
+        .sort((a,b)=>pets[b].mult-pets[a].mult);
+
+    for(const id of ids){
+        const p=pets[id];
+
+        const equippedCount=data.equipped
+            .filter(i=>i===id).length;
+
+        const el=document.createElement("div");
+
+        el.className="card"+(
+            equippedCount?" equipped":""
+        );
+
+        el.innerHTML=`
+            <div class="itemIcon">${p.icon}</div>
+
+            <div class="itemInfo">
+                <div class="itemName">
+                    ${p.name} ×${data.inventory[id]}
+                </div>
+
+                <div style="
+                    font-size:12px;
+                    color:${p.rarityColor}
+                ">
+                    ${p.rarity}
+                </div>
+
+                <div class="itemBonus">
+                    💪 ×${format(p.mult)}
+                    • Надето: ${equippedCount}
+                </div>
+            </div>
+        `;
+
+        const info=el.querySelector(".itemInfo");
+
+        if(equippedCount<data.inventory[id]){
+            info.appendChild(
+                makeButton("Надеть",()=>{
+                    if(
+                        data.equipped.length>=data.petSlots
+                    ){
+                        toast("Все места заняты!");
+                        return;
+                    }
+
+                    data.equipped.push(id);
+                    changePets();
+                })
+            );
+        }
+
+        if(equippedCount){
+            const remove=makeButton("Снять",()=>{
+                data.equipped.splice(
+                    data.equipped.indexOf(id),1
+                );
+
+                changePets();
+            },"buy red");
+
+            remove.style.marginTop="5px";
+
+            info.appendChild(remove);
+        }
+
+        v("list").appendChild(el);
+    }
+};
+
+// =====================================================
+// 16. ЕДИНОЕ МЕНЮ
+// =====================================================
+
+const menuPages=[
+    ["worlds","🌍","Миры","7 локаций","green"],
+    ["rebirth","♻️","Перерождение","Постоянная сила","purple"],
+    ["eggs","🥚","Яйца","Новые питомцы","gold"],
+    ["merge","🧬","Эволюция","Улучшить питомцев","purple"],
+    ["daily","🎁","Награды","Каждый день","gold"],
+    ["wheel","🎡","Фортуна","Испытай удачу","red"],
+    ["quests","📜","Задания","Получи кристаллы","green"],
+    ["skins","👕","Скины","Измени внешность",""],
+    ["trails","🌈","Следы","Эффекты мяча","purple"],
+    ["upgrades","⚡","Улучшения","Авто и питомцы","gold"],
+    ["events","🔥","События","Временные бонусы","red"],
+    ["challenge","⚔️","Турнир","Испытание на время",""],
+    ["records","🏆","Рекорды","Лучшие удары","gold"],
+    ["friends","👥","Друзья","Поделиться игрой","green"],
+    ["settings","⚙️","Настройки","Графика и звук",""]
+];
+
+function closePage(){
+    page=null;
+    menu=null;
+
+    v("v2modal").style.display="none";
+
+    stopJoystick();
+}
+
+function showPage(name){
+    if(state!=="lobby") return;
+
+    page=name;
+    menu="extended";
+
+    touches.clear();
+    stopJoystick();
+
+    v("v2modal").style.display="flex";
+
+    v("v2back").style.visibility=
+        name==="main"?"hidden":"visible";
+
+    const found=menuPages.find(a=>a[0]===name);
+
+    v("v2title").textContent=found?
+        found[1]+" "+found[2]:
+        "⛳ Golf Smash";
+
+    v("v2content").innerHTML="";
+    v("v2content").scrollTop=0;
+
+    updateHUD();
+
+    if(name==="main"){
+        renderMainMenu();
+        return;
+    }
+
+    const pages={
+        worlds:renderWorlds,
+        rebirth:renderRebirth,
+        eggs:renderEggs,
+        merge:renderMerge,
+        daily:renderDaily,
+        wheel:renderWheel,
+        quests:renderQuests,
+        skins:()=>renderCosmetics("skins"),
+        trails:()=>renderCosmetics("trails"),
+        upgrades:renderUpgrades,
+        events:renderEvents,
+        challenge:renderChallenge,
+        records:renderRecords,
+        friends:renderFriends,
+        settings:renderSettings
+    };
+
+    pages[name]?.();
+}
+
+v("v2menu").onclick=()=>showPage("main");
+
+v("v2close").onclick=closePage;
+v("v2back").onclick=()=>showPage("main");
+
+v("v2modal").addEventListener("click",e=>{
+    if(e.target===v("v2modal")){
+        closePage();
+    }
+});
+
+window.addEventListener("keydown",e=>{
+    if(e.code==="Escape" && page){
+        closePage();
+    }
+});
+
+function banner(html){
+    const el=document.createElement("div");
+
+    el.className="v2banner";
+    el.innerHTML=html;
+
+    v("v2content").appendChild(el);
+
+    return el;
+}
+
+function grid(){
+    const el=document.createElement("div");
+
+    el.className="v2cards";
+
+    v("v2content").appendChild(el);
+
+    return el;
+}
+
+function card(parent,title,description,active=false){
+    const el=document.createElement("div");
+
+    el.className="v2card"+(active?" active":"");
+
+    el.innerHTML=`
+        <h3>${title}</h3>
+        <p>${description}</p>
+    `;
+
+    parent.appendChild(el);
+
+    return el;
+}
+
+function action(parent,text,callback,style="",disabled=false){
+    const el=document.createElement("button");
+
+    el.className="v2action "+style;
+    el.textContent=text;
+    el.disabled=disabled;
+
+    el.onclick=()=>{
+        beep(580,.075);
+        callback();
+    };
+
+    parent.appendChild(el);
+
+    return el;
+}
+
+function payGems(amount){
+    if(data.gems<amount){
+        toast("Недостаточно кристаллов!");
+        return false;
+    }
+
+    data.gems-=amount;
+    return true;
+}
+
+function payMoney(amount){
+    if(data.money<amount){
+        toast("Недостаточно монет!");
+        return false;
+    }
+
+    data.money-=amount;
+    return true;
+}
+
+function renderMainMenu(){
+    const el=document.createElement("div");
+
+    el.className="v2grid";
+
+    for(const [
+        route,icon,title,description,style
+    ] of menuPages){
+        const b=document.createElement("button");
+
+        b.className="v2tile "+style;
+
+        b.innerHTML=`
+            <span class="emoji">${icon}</span>
+            ${title}
+            <small>${description}</small>
+        `;
+
+        b.onclick=()=>showPage(route);
+
+        el.appendChild(b);
+    }
+
+    v("v2content").appendChild(el);
+}
+
+// =====================================================
+// 17. МИРЫ
+// =====================================================
+
+function renderWorlds(){
+    banner(
+        "🏆 Твой рекорд: "+data.record+" стен<br>"+
+        "Открывай новые миры и получай больше монет!"
+    );
+
+    const g=grid();
+
+    worlds.forEach((w,id)=>{
+        const unlocked=data.record>=w.need;
+
+        const el=card(
+            g,
+            w.icon+" "+w.name,
+            "🪙 Заработок ×"+w.income+
+            "<br>🧱 Прочность ×"+w.hp+
+            "<br>🏆 Требование: "+w.need+" стен",
+            data.world===id
+        );
+
+        action(
+            el,
+            data.world===id?
+                "✅ Текущий мир":
+                unlocked?"Переместиться":"🔒 Закрыто",
+            ()=>{
+                if(!unlocked) return;
+
+                data.world=id;
+
+                applyWorld();
+
+                player.position.set(0,0,5.5);
+
+                resetCamera();
+                closePage();
+
+                flash("#8feaff");
+
+                burst(
+                    0,1,5.5,
+                    w.ground,
+                    35,5
+                );
+
+                sync();
+
+                toast(w.icon+" "+w.name);
+            },
+            "blue",
+            !unlocked || data.world===id
+        );
+    });
+}
+
+// =====================================================
+// 18. ПЕРЕРОЖДЕНИЯ
+// =====================================================
+
+function renderRebirth(){
+    banner(
+        "♻️ Перерождений: "+data.rebirth+
+        "<br>💪 Постоянный бонус ×"+
+        format(rebirthMult())
+    );
+
+    const g=grid();
+
+    card(
+        g,
+        "🎁 Ты получишь",
+        "💪 Удвоение постоянной силы"+
+        "<br>💎 +25 кристаллов"+
+        "<br>⚡ Дополнительную силу за нажатия"
+    );
+
+    card(
+        g,
+        "📦 Сохранится",
+        "Все питомцы, скины, миры, мячи и клюшки."+
+        "<br>Сбрасываются только монеты и базовая сила."
+    );
+
+    const el=card(
+        v("v2content"),
+        "Следующее перерождение",
+        "Базовая сила: "+
+        format(data.strength)+" / "+
+        format(rebirthPrice())
+    );
+
+    el.style.marginTop="12px";
+
+    const percent=Math.min(
+        100,data.strength/rebirthPrice()*100
+    );
+
+    el.insertAdjacentHTML(
+        "beforeend",
+        `<div class="v2progress">
+            <div style="width:${percent}%"></div>
+        </div>`
+    );
+
+    action(
+        el,
+        "♻️ Выполнить перерождение",
+        ()=>{
+            if(data.strength<rebirthPrice()) return;
+
+            data.rebirth++;
+            data.gems+=25;
+            data.money=0;
+            data.strength=10;
+
+            sync();
+            closePage();
+
+            flash("#d88aff");
+
+            burst(
+                player.position.x,
+                1,
+                player.position.z,
+                0xbb69ff,
+                60,6
+            );
+
+            toast("♻️ Новая сила ×"+format(rebirthMult()));
+        },
+        "gold",
+        data.strength<rebirthPrice()
+    );
+}
+
+// =====================================================
+// 19. МАГАЗИН ЯИЦ
+// =====================================================
+
+const eggs=[
+    {
+        name:"Обычное яйцо",
+        icon:"🥚",
+        price:250,
+        luck:1
+    },
+    {
+        name:"Редкое яйцо",
+        icon:"🔵",
+        price:2500,
+        luck:4
+    },
+    {
+        name:"Магическое яйцо",
+        icon:"🔮",
+        price:18000,
+        luck:15
+    },
+    {
+        name:"Драконье яйцо",
+        icon:"🐉",
+        price:120000,
+        luck:75
+    }
+];
+
+function renderEggs(){
+    banner(
+        "🥚 Покупай яйца и собирай коллекцию питомцев!"
+    );
+
+    const g=grid();
+
+    eggs.forEach(egg=>{
+        const el=card(
+            g,
+            egg.icon+" "+egg.name,
+            "Повышенный вес редких питомцев"+
+            "<br>🪙 "+format(egg.price)
+        );
+
+        action(el,"Открыть яйцо",()=>{
+            if(!payMoney(egg.price)) return;
+
+            let luck=egg.luck;
+
+            if(activeEvent==="luck"){
+                luck*=2.5;
+            }
+
+            if(Date.now()<data.luckyUntil){
+                luck*=2;
+            }
+
+            const id=choosePet(luck);
+
+            data.inventory[id]++;
+
+            sync();
+
+            const p=pets[id];
+
+            toast(
+                p.icon+" "+p.name+
+                " • ×"+format(p.mult)
+            );
+
+            el.style.borderColor=p.rarityColor;
+
+            beep(750,.2);
+
+            if(id>=5){
+                flash("#ffda54");
+                beep(1100,.35);
+            }
+        },"gold");
+
+        action(el,"Открыть 5 яиц",()=>{
+            if(!payMoney(egg.price*5)) return;
+
+            const ids=[];
+
+            let luck=egg.luck;
+
+            if(activeEvent==="luck") luck*=2.5;
+
+            if(Date.now()<data.luckyUntil) luck*=2;
+
+            for(let i=0;i<5;i++){
+                const id=choosePet(luck);
+
+                data.inventory[id]++;
+                ids.push(id);
+            }
+
+            sync();
+
+            toast(ids.map(id=>pets[id].icon).join(" "));
+        },"blue");
+    });
+}
+
+// =====================================================
+// 20. СЛИЯНИЕ ПИТОМЦЕВ
+// =====================================================
+
+function mergePet(id){
+    if(id>=24 || data.inventory[id]<5){
+        return false;
+    }
+
+    data.inventory[id]-=5;
+    data.inventory[id+8]++;
+
+    let remaining=data.inventory[id];
+
+    data.equipped=data.equipped.filter(i=>{
+        if(i!==id) return true;
+
+        if(remaining>0){
+            remaining--;
+            return true;
+        }
+
+        return false;
+    });
+
+    return true;
+}
+
+function renderMerge(){
+    banner(
+        "🧬 5 одинаковых питомцев = 1 улучшенный"+
+        "<br>Обычный → Золотой → Радужный → Космический"
+    );
+
+    action(
+        v("v2content"),
+        "✨ Объединить всех возможных",
+        ()=>{
+            let count=0;
+
+            for(let id=0;id<24;id++){
+                while(mergePet(id)){
+                    count++;
+                }
+            }
+
+            refreshFollowers();
+            sync();
+
+            showPage("merge");
+
+            toast(count?
+                "✨ Создано питомцев: "+count:
+                "Недостаточно одинаковых питомцев"
+            );
+        },
+        "gold"
+    );
+
+    const g=grid();
+
+    g.style.marginTop="14px";
+
+    let found=false;
+
+    for(let id=0;id<24;id++){
+        if(!data.inventory[id]) continue;
+
+        found=true;
+
+        const p=pets[id];
+        const target=pets[id+8];
+
+        const el=card(
+            g,
+            p.icon+" "+p.name,
+            "Количество: "+data.inventory[id]+"/5"+
+            "<br>💪 ×"+format(p.mult)+
+            " → ×"+format(target.mult)+
+            "<br>"+target.rarity
+        );
+
+        action(
+            el,
+            "🧬 Объединить",
+            ()=>{
+                if(!mergePet(id)) return;
+
+                refreshFollowers();
+                sync();
+
+                showPage("merge");
+                toast("✨ "+target.name);
+            },
+            "blue",
+            data.inventory[id]<5
+        );
+    }
+
+    if(!found){
+        banner("Пока нет питомцев для объединения.");
+    }
+}
+
+// =====================================================
+// 21. ЕЖЕДНЕВНЫЕ НАГРАДЫ
+// =====================================================
+
+const dailyRewards=[
+    {money:250,gems:2},
+    {money:600,gems:4},
+    {money:1500,gems:7},
+    {money:3000,gems:10},
+    {money:7000,gems:15},
+    {money:15000,gems:20},
+    {money:30000,gems:40}
+];
+
+function dayNumber(){
+    const d=new Date();
+
+    return Math.floor(
+        Date.UTC(
+            d.getFullYear(),
+            d.getMonth(),
+            d.getDate()
+        )/86400000
+    );
+}
+
+function renderDaily(){
+    const today=dayNumber();
+    const claimed=data.daily===today;
+
+    const streak=data.daily===today-1 || claimed?
+        data.dailyStreak:0;
+
+    const next=streak%7;
+
+    banner(
+        "🎁 Заходи каждый день!"+
+        "<br>Серия: "+streak+" дней"
+    );
+
+    const g=grid();
+
+    dailyRewards.forEach((r,i)=>{
+        card(
+            g,
+            "День "+(i+1),
+            "🪙 "+format(r.money)+
+            "<br>💎 "+r.gems,
+            !claimed && next===i
+        );
+    });
+
+    action(
+        v("v2content"),
+        claimed?
+            "✅ Награда уже получена":
+            "🎁 Получить награду",
+        ()=>{
+            if(data.daily===dayNumber()) return;
+
+            const r=dailyRewards[next];
+
+            data.money+=r.money;
+            data.gems+=r.gems;
+
+            data.daily=today;
+            data.dailyStreak=streak+1;
+
+            sync();
+            showPage("daily");
+
+            toast("🎁 +"+format(r.money)+" 🪙 • +"+r.gems+" 💎");
+        },
+        "gold",
+        claimed
+    );
+}
+
+// =====================================================
+// 22. КОЛЕСО ФОРТУНЫ
+// =====================================================
+
+const wheelPrizes=[
+    ["🪙250",()=>data.money+=250],
+    ["💎3",()=>data.gems+=3],
+    ["🪙1K",()=>data.money+=1000],
+    ["🐶",()=>data.inventory[0]++],
+    ["💎10",()=>data.gems+=10],
+    ["🪙5K",()=>data.money+=5000],
+    ["⚡×2",()=>{
+        data.boostUntil=Math.max(
+            Date.now(),data.boostUntil
+        )+300000;
+    }],
+    ["🐉",()=>data.inventory[5]++]
+];
+
+function renderWheel(){
+    banner(
+        "🎡 Бесплатное вращение каждый день!"
+    );
+
+    const holder=document.createElement("div");
+
+    holder.innerHTML=`
+        <div id="wheelWrap">
+            <div id="wheelArrow">▼</div>
+            <div id="wheelDisk"></div>
+        </div>
+    `;
+
+    v("v2content").appendChild(holder);
+
+    const disk=v("wheelDisk");
+
+    wheelPrizes.forEach(([name],i)=>{
+        const s=document.createElement("span");
+
+        s.textContent=name;
+
+        s.style.transform=
+            `translate(-50%,-50%)
+             rotate(${i*45+22.5}deg)
+             translateY(-62px)`;
+
+        disk.appendChild(s);
+    });
+
+    const claimed=data.wheel===dayNumber();
+
+    const btn=action(
+        v("v2content"),
+        claimed?"Вращение уже использовано":"🎡 Крутить",
+        ()=>{
+            if(wheelBusy || data.wheel===dayNumber()){
+                return;
+            }
+
+            wheelBusy=true;
+            btn.disabled=true;
+
+            const index=Math.floor(Math.random()*8);
+
+            const angle=1800-(index*45+22.5);
+
+            disk.style.transform=`rotate(${angle}deg)`;
+
+            data.wheel=dayNumber();
+
+            wheelPrizes[index][1]();
+
+            sync();
+
+            setTimeout(()=>{
+                wheelBusy=false;
+
+                beep(880,.35);
+
+                toast("🎉 Приз: "+wheelPrizes[index][0]);
+
+                if(page==="wheel"){
+                    showPage("wheel");
+                }
+            },3700);
+        },
+        "gold",
+        claimed || wheelBusy
+    );
+}
+
+// =====================================================
+// 23. ЗАДАНИЯ
+// =====================================================
+
+function renderQuests(){
+    checkQuests();
+
+    banner("📜 Задания обновляются каждый день");
+
+    const quests=[
+        {
+            name:"💪 Тренировка",
+            current:data.questClicks,
+            goal:100,
+            gems:10
+        },
+        {
+            name:"🧱 Разрушитель",
+            current:data.questWalls,
+            goal:50,
+            gems:15
+        },
+        {
+            name:"⛳ Мастер гольфа",
+            current:data.questShots,
+            goal:10,
+            gems:20
+        }
+    ];
+
+    const g=grid();
+
+    quests.forEach((q,i)=>{
+        const completed=q.current>=q.goal;
+        const claimed=data.questClaimed.includes(i);
+
+        const el=card(
+            g,
+            q.name,
+            Math.min(q.current,q.goal)+
+            " / "+q.goal+
+            "<br>Награда: 💎 "+q.gems,
+            completed
+        );
+
+        const progress=Math.min(
+            100,q.current/q.goal*100
+        );
+
+        el.insertAdjacentHTML(
+            "beforeend",
+            `<div class="v2progress">
+                <div style="width:${progress}%"></div>
+            </div>`
+        );
+
+        action(
+            el,
+            claimed?"✅ Получено":"Забрать награду",
+            ()=>{
+                if(!completed || claimed) return;
+
+                data.questClaimed.push(i);
+                data.gems+=q.gems;
+
+                sync();
+                showPage("quests");
+            },
+            "gold",
+            !completed || claimed
+        );
+    });
+}
+
+// =====================================================
+// 24. СКИНЫ И СЛЕДЫ
+// =====================================================
+
+function renderCosmetics(type){
+    const isSkin=type==="skins";
+
+    const list=isSkin?skins:trails;
+
+    const selected=isSkin?"skin":"trail";
+
+    const g=grid();
+
+    list.forEach((item,id)=>{
+        const owned=data[type].includes(id);
+        const active=data[selected]===id;
+
+        const el=card(
+            g,
+            item.icon+" "+item.name,
+            owned?
+                "Предмет куплен":
+                "Стоимость: 💎 "+item.price,
+            active
+        );
+
+        action(
+            el,
+            active?
+                "✅ Используется":
+                owned?"Надеть":"Купить",
+            ()=>{
+                if(!owned){
+                    if(!payGems(item.price)) return;
+
+                    data[type].push(id);
+                }
+
+                data[selected]=id;
+
+                if(isSkin) applySkin();
+
+                sync();
+                showPage(type);
+
+                toast(item.icon+" "+item.name);
+            },
+            owned?"blue":"gold",
+            active
+        );
+    });
+}
+
+// =====================================================
+// 25. УЛУЧШЕНИЯ
+// =====================================================
+
+function renderUpgrades(){
+    const g=grid();
+
+    const auto=card(
+        g,
+        "🤖 Автотренировка",
+        "Автоматически получает силу каждые 0.4 секунды."+
+        "<br>Стоимость: 💎 40",
+        data.autoOwned
+    );
+
+    action(
+        auto,
+        data.autoOwned?
+            (data.autoTrain?"Выключить":"Включить"):
+            "Купить",
+        ()=>{
+            if(!data.autoOwned){
+                if(!payGems(40)) return;
+
+                data.autoOwned=true;
+                data.autoTrain=true;
+            }else{
+                data.autoTrain=!data.autoTrain;
+            }
+
+            sync();
+            showPage("upgrades");
+        }
+    );
+
+    const slots=card(
+        g,
+        "🐾 Дополнительный питомец",
+        "Сейчас можно надеть: "+data.petSlots+
+        "<br>Максимум: 6"+
+        "<br>💎 "+slotPrice()
+    );
+
+    action(
+        slots,
+        data.petSlots>=6?
+            "Максимальный уровень":
+            "Купить место",
+        ()=>{
+            if(data.petSlots>=6) return;
+
+            if(!payGems(slotPrice())) return;
+
+            data.petSlots++;
+
+            sync();
+            showPage("upgrades");
+        },
+        "gold",
+        data.petSlots>=6
+    );
+
+    const boost=card(
+        g,
+        "⚡ Усилитель тренировки",
+        "Удвоение силы за клик на 5 минут."+
+        "<br>💎 10"
+    );
+
+    action(boost,"Активировать",()=>{
+        if(!payGems(10)) return;
+
+        data.boostUntil=Math.max(
+            data.boostUntil,Date.now()
+        )+300000;
+
+        sync();
+
+        toast("⚡ Сила за клик ×2!");
+    });
+
+    const luck=card(
+        g,
+        "🍀 Усилитель удачи",
+        "Повышает вероятность редких питомцев на 5 минут."+
+        "<br>💎 15"
+    );
+
+    action(luck,"Активировать",()=>{
+        if(!payGems(15)) return;
+
+        data.luckyUntil=Math.max(
+            data.luckyUntil,Date.now()
+        )+300000;
+
+        sync();
+
+        toast("🍀 Удача повышена!");
+    });
+}
+
+// =====================================================
+// 26. СЛУЧАЙНЫЕ СОБЫТИЯ
+// =====================================================
+
+const eventNames={
+    power:"⚡ Двойная тренировка",
+    coins:"🪙 Двойной заработок",
+    luck:"🍀 Повышенная удача"
+};
+
+function updateEvents(){
+    const now=Date.now();
+
+    if(!activeEvent && now>=nextEvent){
+        activeEvent=choose(["power","coins","luck"]);
+
+        eventEnd=now+60000;
+
+        toast("🔥 "+eventNames[activeEvent]);
+
+        beep(820,.3);
+    }
+
+    if(activeEvent && now>=eventEnd){
+        activeEvent=null;
+
+        nextEvent=now+random(120000,240000);
+    }
+
+    const texts=[];
+
+    if(activeEvent){
+        texts.push(
+            eventNames[activeEvent]+
+            " "+Math.ceil((eventEnd-now)/1000)+"с"
+        );
+    }
+
+    if(data.boostUntil>now){
+        texts.push(
+            "⚡ ×2 "+
+            Math.ceil((data.boostUntil-now)/1000)+"с"
+        );
+    }
+
+    if(data.luckyUntil>now){
+        texts.push(
+            "🍀 "+
+            Math.ceil((data.luckyUntil-now)/1000)+"с"
+        );
+    }
+
+    v("eventLabel").style.display=
+        texts.length?"block":"none";
+
+    v("eventLabel").textContent=texts.join(" • ");
+}
+
+function renderEvents(){
+    banner(
+        activeEvent?
+            "🔥 Сейчас: "+eventNames[activeEvent]:
+            "Следующее событие появится автоматически"
+    );
+
+    const g=grid();
+
+    card(
+        g,
+        "⚡ Двойная тренировка",
+        "Все нажатия приносят вдвое больше базовой силы."
+    );
+
+    card(
+        g,
+        "🪙 Золотая лихорадка",
+        "Удвоенный доход за разрушение каждой стены."
+    );
+
+    card(
+        g,
+        "🍀 Счастливый час",
+        "Повышены шансы редких питомцев."
+    );
+}
+
+// =====================================================
+// 27. СОРЕВНОВАНИЕ
+// =====================================================
+
+const challenge={
+    active:false,
+    end:0,
+    score:0
+};
+
+function renderChallenge(){
+    banner(
+        "⚔️ Испытание разрушителя"+
+        "<br>Разрушь как можно больше стен за 90 секунд!"
+    );
+
+    const el=card(
+        v("v2content"),
+        "🏆 Лучший результат: "+data.bestChallenge,
+        "Разрушай стены обычными ударами."+
+        "<br>Каждые 10 стен приносят 1 дополнительный кристалл."+
+        "<br>Максимальная награда: 30 кристаллов."
+    );
+
+    action(
+        el,
+        challenge.active?
+            "Испытание уже идёт":
+            "⚔️ Начать испытание",
+        ()=>{
+            if(challenge.active) return;
+
+            challenge.active=true;
+            challenge.score=0;
+            challenge.end=Date.now()+90000;
+
+            closePage();
+
+            toast("⚔️ Испытание началось!");
+        },
+        "gold",
+        challenge.active
+    );
+}
+
+function updateChallenge(){
+    if(!challenge.active){
+        v("v2challenge").style.display="none";
+        return;
+    }
+
+    const seconds=Math.max(
+        0,Math.ceil(
+            (challenge.end-Date.now())/1000
+        )
+    );
+
+    v("v2challenge").style.display="block";
+
+    v("v2challenge").textContent=
+        "⚔️ "+seconds+"с • 🧱 "+challenge.score;
+
+    if(seconds<=0){
+        challenge.active=false;
+
+        const reward=Math.min(
+            30,Math.floor(challenge.score/10)
+        );
+
+        data.gems+=reward;
+
+        data.bestChallenge=Math.max(
+            data.bestChallenge,
+            challenge.score
+        );
+
+        sync();
+
+        toast(
+            "🏆 "+challenge.score+
+            " стен! +"+reward+" 💎"
+        );
+
+        v("v2challenge").style.display="none";
+    }
+}
+
+// =====================================================
+// 28. СТАТИСТИКА И РЕКОРДЫ
+// =====================================================
+
+function renderRecords(){
+    banner(
+        "🏆 Личные рекорды"+
+        "<br>Лучший удар: "+data.record+" стен"
+    );
+
+    const g=grid();
+
+    card(
+        g,
+        "📊 Статистика",
+        "💪 Нажатий: "+format(data.totalClicks)+
+        "<br>⛳ Ударов: "+format(data.totalHits)+
+        "<br>🧱 Стен: "+format(data.totalWalls)+
+        "<br>🪙 Заработано: "+format(data.totalEarned)
+    );
+
+    card(
+        g,
+        "🐾 Коллекция",
+        "Питомцев: "+
+        data.inventory.reduce((a,b)=>a+b,0)+
+        "<br>Разновидностей: "+
+        data.inventory.filter(x=>x>0).length+
+        " / "+pets.length+
+        "<br>♻️ Перерождений: "+data.rebirth
+    );
+
+    data.records.forEach((entry,i)=>{
+        card(
+            g,
+            (i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1))+
+            " "+entry.score+" стен",
+            worlds[entry.world].icon+
+            " "+worlds[entry.world].name+
+            "<br>🪙 "+format(entry.coins)+
+            "<br>"+entry.date
+        );
+    });
+}
+
+// =====================================================
+// 29. ПРИГЛАШЕНИЕ ДРУЗЕЙ
+// =====================================================
+
+function renderFriends(){
+    banner(
+        "👥 Пригласи друзей и сравните ваши рекорды!"
+    );
+
+    const el=card(
+        v("v2content"),
+        "⛳ Golf Smash Simulator",
+        "Мой рекорд — "+data.record+
+        " стен. Сможешь побить его?"
+    );
+
+    const url=location.href.split("?")[0].split("#")[0];
+
+    const message=
+        "⛳ Golf Smash Simulator! "+
+        "Мой рекорд: "+data.record+
+        " стен. Попробуй побить!";
+
+    action(el,"✈️ Поделиться в Telegram",()=>{
+        const share=
+            "https://t.me/share/url?url="+
+            encodeURIComponent(url)+
+            "&text="+encodeURIComponent(message);
+
+        try{
+            if(tg?.initData && tg.openTelegramLink){
+                tg.openTelegramLink(share);
+            }else{
+                window.open(share,"_blank","noopener");
+            }
+        }catch(e){
+            toast("Не удалось открыть Telegram");
+        }
+    },"blue");
+
+    action(el,"📋 Скопировать ссылку",async()=>{
+        try{
+            await navigator.clipboard.writeText(url);
+
+            toast("Ссылка скопирована!");
+        }catch(e){
+            window.prompt("Скопируй ссылку:",url);
+        }
+    });
+}
+
+// =====================================================
+// 30. НАСТРОЙКИ ГРАФИКИ
+// =====================================================
+
+function renderSettings(){
+    banner(
+        "⚙️ Настрой игру под своё устройство"
+    );
+
+    const g=grid();
+
+    const options=[
+        ["🔋 Низкая","Для слабых телефонов. Без динамических теней."],
+        ["⚖️ Средняя","Баланс качества и производительности."],
+        ["✨ Высокая","Высокая детализация, тени и освещение."]
+    ];
+
+    options.forEach(([title,text],i)=>{
+        const el=card(
+            g,title,text,data.quality===i
+        );
+
+        action(
+            el,
+            data.quality===i?
+                "✅ Выбрано":"Применить",
+            ()=>{
+                data.quality=i;
+
+                applyQuality();
+                sync();
+
+                showPage("settings");
+            },
+            "blue",
+            data.quality===i
+        );
+    });
+
+    const soundCard=card(
+        g,
+        "🔊 Звуки",
+        data.sound?"Включены":"Выключены"
+    );
+
+    action(soundCard,"Переключить",()=>{
+        data.sound=!data.sound;
+
+        sync();
+        showPage("settings");
+    });
+
+    const cam=card(
+        g,
+        "🎥 Камера",
+        "Проведи пальцем для вращения."+
+        "<br>Используй два пальца для изменения расстояния."
+    );
+
+    action(cam,"Сбросить камеру",()=>{
+        resetCamera();
+        closePage();
+    });
+
+    const controls=card(
+        g,
+        "🎮 Управление",
+        "WASD — движение"+
+        "<br>Пробел — тренировка"+
+        "<br>C — вернуть камеру"+
+        "<br>Колесо мыши — масштаб"
+    );
+}
+
+// =====================================================
+// 31. ДОПОЛНИТЕЛЬНЫЕ АНИМАЦИИ
+// =====================================================
+
+let tickTimer=0;
+let magicTimer=0;
+
+function updateExtendedFrame(dt){
+    updateWaves(dt);
+
+    tickTimer+=dt;
+    autoTimer+=dt;
+    magicTimer+=dt;
+
+    if(tickTimer>=.25){
+        tickTimer=0;
+
+        updateEvents();
+        updateChallenge();
+        checkQuests();
+    }
+
+    if(
+        data.autoOwned &&
+        data.autoTrain &&
+        autoTimer>=.4
+    ){
+        autoTimer=0;
+        train(null,true);
+    }
+
+    if(state!=="flight"){
+        lightBall.intensity=0;
+    }
+
+    portals.forEach((p,i)=>{
+        p.hoop.rotation.z=time*.7;
+        p.inner.rotation.z=-time*.9;
+
+        const s=1+Math.sin(time*2.5+i)*.045;
+
+        p.hoop.scale.setScalar(s);
+        p.inner.scale.setScalar(s);
+    });
+
+    eggDisplay.rotation.y=time*1.3;
+    eggDisplay.position.y=1.55+Math.sin(time*2.5)*.16;
+
+    stars.rotation.y=time*.008;
+
+    stars.material.opacity=.75+Math.sin(time)*.12;
+
+    waterLines.forEach((b,i)=>{
+        b.position.y=-2.91+
+            Math.sin(time*1.4+b.userData.phase)*.035;
+
+        b.position.x=b.userData.initialX+
+            Math.sin(time*.65+i)*.5;
+    });
+
+    if(magicTimer>.12 && data.quality>0){
+        magicTimer=0;
+
+        if(state==="lobby"){
+            followers.forEach((p,i)=>{
+                const id=data.equipped[i];
+
+                if(id>=8 || id%8>=5){
+                    particle(
+                        p.position.x+random(-.3,.3),
+                        p.position.y+random(-.25,.25),
+                        p.position.z+random(-.3,.3),
+                        pets[id].color,
+                        .055,
+                        V3(0,1.15,0),
+                        .55
+                    );
+                }
+            });
+        }
+
+        if(data.world===2 && state==="lobby"){
+            particle(
+                player.position.x+random(-5,5),
+                random(4,7),
+                player.position.z+random(-5,5),
+                0xffffff,
+                .075,
+                V3(.1,-.1,0),
+                1.2
+            );
+        }
+
+        if(data.world===3 && state==="lobby"){
+            particle(
+                player.position.x+random(-5,5),
+                .3,
+                player.position.z+random(-5,5),
+                0xff7626,
+                .075,
+                V3(0,4,0),
+                .55
+            );
+        }
+    }
+}
+
+// =====================================================
+// 32. ЗАПУСК ОБНОВЛЕНИЯ
+// =====================================================
+
+applySkin();
+shadowSetup();
+
+updateHUD();
+updateEvents();
+
+save();
+
+setTimeout(()=>{
+    toast("⛳ Golf Smash Simulator 2.0");
+},2300);
+
+})();
+</script>
+
 </body>
 </html>
